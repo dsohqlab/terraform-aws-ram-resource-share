@@ -1,14 +1,15 @@
 # terraform-aws-ram-resource-share
+
 Terraform module to create and associate an AWS RAM Resource Share
 
-# Usage
+## Usage
 
 To create an AWS RAM Resource share, define the following input variables:
 
 1. `name` - This will be the name of the AWS RAM Resource Share
 2. `shared_resource_arns` - This maps keys to resource ARNs that will be associated with the AWS RAM Resource Share
 
-Optionally, you can associate the the AWS RAM Resource share to pricipals (like an AWS OU or an Account ID) like so:
+Optionally, you can associate the the AWS RAM Resource share to principals (like an AWS OU or an Account ID) like so:
 
 ```hcl
 module "ram_route53_profile" {
@@ -22,12 +23,13 @@ module "ram_route53_profile" {
   }
 
   principals = {
-    staging_acc = "arn:aws:organizations::123456789014:account/o-a100abfooo/9876543210",
-    prod_ou     = "arn:aws:organizations::123456789014:ou/o-a100abfooo/ou-00a1-abc1d2e5",
+    staging_acc = "arn:aws:organizations::123456789014:account/o-a100abcdef/9876543210",
+    prod_ou     = "arn:aws:organizations::123456789014:ou/o-a100abcdef/ou-00a1-abc1d2e5",
   }
 }
 ```
 
+<!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
@@ -39,19 +41,7 @@ module "ram_route53_profile" {
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.28 |
-
-## Modules
-
-No modules.
-
-## Resources
-
-| Name | Type |
-| ---- | ---- |
-| [aws_ram_principal_association.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ram_principal_association) | resource |
-| [aws_ram_resource_association.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ram_resource_association) | resource |
-| [aws_ram_resource_share.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ram_resource_share) | resource |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.57.1 |
 
 ## Inputs
 
@@ -68,6 +58,7 @@ No modules.
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_arn"></a> [arn](#output\_arn) | n/a |
-| <a name="output_id"></a> [id](#output\_id) | n/a |
-| <a name="output_name"></a> [name](#output\_name) | n/a |
+| <a name="output_arn"></a> [arn](#output\_arn) | ARN of the AWS RAM Resource Share |
+| <a name="output_id"></a> [id](#output\_id) | ID of the AWS RAM Resource Share |
+| <a name="output_name"></a> [name](#output\_name) | Name of the AWS RAM Resource Share |
+<!-- END_TF_DOCS -->
